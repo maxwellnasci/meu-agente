@@ -4548,3 +4548,27 @@ otimista, citando este resultado. Acima de 80%, o README ganha o número novo
 ao lado do antigo. Nenhum outro critério entra depois.
 
 **Custo:** zero de API (busca local).
+
+### Coleta das perguntas (07/12/2026)
+
+- **1ª tentativa DESCARTADA sem leitura:** o Antigravity estava aberto no
+  workspace do repositório (não na pasta isolada) e gravou o arquivo dentro de
+  `orchestrator/fixtures/rag/construidas/`, ao lado do `mapa_alvos.yaml`. Como
+  não há como provar que o mapa não foi visto, o arquivo foi movido sem ser
+  aberto para `~/Documentos/Kali Linux/lacre/construidas-descartada/`
+  (sha256 4062e4a9287111d57157160fefe20be64902141e7bf4965175564f26743e65c7) e
+  não entra em nenhuma medida. O git status confirmou que nada mais do
+  repositório foi alterado.
+- **2ª tentativa VÁLIDA:** Antigravity aberto só na pasta
+  `~/Documentos/Kali Linux/lacre/construidas` (fora do repo), modelo Gemini 4
+  Neon High. O prompt tinha um PASSO 0 obrigatório: o modelo informou o
+  caminho e listou a pasta (só `pacote_gemini.md`) antes de ler qualquer
+  coisa. O autor autorizou por escrito apenas: um `ls -la` dessa pasta, a
+  leitura do pacote e a escrita do arquivo de respostas. 76 linhas, 0 PULAR.
+- **Lacre:** `respostas_gemini.txt` sha256
+  b158e51b8ec8d16514824dfd91eb445a86d9404f278992f614158c3bebbb35ab; pacote
+  ainda b66b3af1b83710278e493682ea4b7d958c1b39c7408c9faa0418ef7d9be1d1ff
+  (inalterado).
+- **Lição de processo:** a instrução "use só a pasta" não basta; o isolamento
+  tem de ser do ambiente (workspace aberto só na pasta) e conferido por um
+  passo 0 antes do trabalho.
