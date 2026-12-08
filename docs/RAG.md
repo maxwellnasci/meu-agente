@@ -3,6 +3,8 @@
 Status (25/11/2026): **ferramenta de limites concluída (Partes 1 a 3), e a v5 é o padrão do agente quando o
 rag está ligado.** O rag continua **desligado** por padrão e **sem deploy**.
 
+Em andamento (07/12/2026): **perguntas construídas**, pré-registro feito antes de existir qualquer pergunta; ver *Perguntas construídas — pré-registro* (no fim).
+
 As 5 etapas do caminho de uma pergunta dentro do agente, cada uma com o número que a mede:
 1. **Supervisor** (decide quem cuida da pergunta): 19/20 roteadas para o `rag` na Missão 8. A q18 foi pelo
    caminho geral.
@@ -4498,3 +4500,51 @@ Revisão adversária, sempre por outro modelo (Gemini, via Antigravity):
   BAIXOS, todos corrigidos em `fix/rag-revisao`, cada um com um teste que
   falhava antes da correção (ou, nos testes que não podiam falhar, falhando
   numa cópia com a proteção quebrada). Ver *2ª revisão adversária*.
+
+## Perguntas construídas — pré-registro (07/12/2026, antes de existir qualquer pergunta)
+
+Origem: crítica pública de um engenheiro (Jean Carlos Vargas) ao post de 01/12:
+o 19/20 e o 16/17 foram medidos contra um gabarito escrito à mão pelo autor.
+Proposta dele: escolher o trecho primeiro e escrever a pergunta depois, para a
+seção certa ser conhecida por construção.
+
+**Material lacrado neste commit:** pacote_gemini.md (sha256 b66b3af1b83710278e493682ea4b7d958c1b39c7408c9faa0418ef7d9be1d1ff),
+mapa_alvos.yaml (sha256 986b2c2d60bd27636988e2b7400ea842cf288ed3ede801e50e683b5ed5023f6c), gerador orchestrator/src/orchestrator/rag/construidas.py.
+38 seções = todos os chunks do manual menos os 6 preâmbulos e as 2 seções
+"Objetivo". Decisões de alvo (A12 aceita também POP-03 §5; A34 alvo único)
+registradas no mapa antes de qualquer pergunta.
+
+**Quem escreve as perguntas:** o Gemini (Antigravity), numa pasta FORA do
+repositório, contendo só o pacote_gemini.md. Ele não vê o mapa, o gabarito
+antigo, o código nem a busca. Duas perguntas por trecho: L (literal, pode usar
+as palavras do trecho) e P (paráfrase, sem os substantivos, verbos e números
+do trecho). A resposta dele é gravada como veio, com sha256, antes de qualquer
+outro passo.
+
+**Revisão do autor (antes de medir):** o autor lê cada pergunta junto do mapa
+e só pode DESCARTAR (nunca editar) uma pergunta que tenha mais de uma resposta
+no manual ou nenhuma. Cada descarte é registrado com o motivo, num commit,
+ANTES de rodar a busca. Perguntas PULAR também saem. O número final de L e de
+P entra no resultado.
+
+**Checagem de paráfrase (por código, sem LLM):** para cada pergunta, a fração
+das palavras de conteúdo (sem stopwords, normalizadas como no BM25) que
+aparecem no texto da seção alvo. Validade: a mediana de P tem de ser MENOR que
+a de L. Se não for, a comparação L × P é declarada inválida (o Gemini não
+parafraseou) e só o recall geral é reportado.
+
+**O que se mede:** recall@5 (acerto = a seção alvo, ou a aceita_tambem, entre
+os 5 primeiros trechos), com o índice padrão de hoje (contexto em ambos, como
+na Missão 6), nos 3 modos: bm25, vetorial e hibrido; separado por L e P.
+Determinístico e sem LLM: roda 2 vezes e os rankings têm de sair idênticos.
+
+**Hipóteses (reportadas qualquer que seja o resultado):**
+- H1: o bm25 perde mais de L para P do que o vetorial.
+- H2: em P, o híbrido fica >= ao melhor dos dois modos sozinhos.
+
+**Regra com consequência:** se o recall@5 do híbrido em P ficar abaixo de 80%,
+o 94% (16/17) da Missão 6 passa a ser descrito no README e no RAG.md como
+otimista, citando este resultado. Acima de 80%, o README ganha o número novo
+ao lado do antigo. Nenhum outro critério entra depois.
+
+**Custo:** zero de API (busca local).
