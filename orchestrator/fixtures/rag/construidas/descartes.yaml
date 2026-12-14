@@ -1,0 +1,20 @@
+# 14/12/2026 - revisao do autor concluida: 0 descartes.
+# revisao.md revisado: sha256 af9cc8f04af29140b7cffc660c732567c441b2e9f37f7d33229f4d3875b5c5af
+# (registro feito ANTES de qualquer medida; as 76 perguntas entram: 38 L + 38 P)
+#
+# Descartes da revisao do autor (perguntas construidas) - preenchido A MAO pelo autor.
+#
+# Regra (docs/RAG.md, "Perguntas construidas - pre-registro"): o autor so pode
+# DESCARTAR (nunca editar) uma pergunta que tenha mais de uma resposta no
+# manual ou nenhuma. Cada descarte leva o motivo e entra num commit ANTES de
+# rodar a busca. O revisao.md traz alertas so como sugestao.
+#
+# Formato: lista de {id, motivo}. O id e o da PERGUNTA (A01L..A38P), nao o do
+# trecho. Exemplo:
+#
+# - id: A07P
+#   motivo: "outra secao tambem responde: ..."
+#
+# `python -m orchestrator.rag.construidas --revisao` valida este arquivo e
+# nunca o sobrescreve.
+[]

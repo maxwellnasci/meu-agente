@@ -4572,3 +4572,30 @@ ao lado do antigo. Nenhum outro critério entra depois.
 - **Lição de processo:** a instrução "use só a pasta" não basta; o isolamento
   tem de ser do ambiente (workspace aberto só na pasta) e conferido por um
   passo 0 antes do trabalho.
+
+### Revisão do autor (14/12/2026, antes de medir)
+
+Material: `orchestrator/fixtures/rag/construidas/revisao.md` (sha256
+af9cc8f04af29140b7cffc660c732567c441b2e9f37f7d33229f4d3875b5c5af), gerado por
+`python -m orchestrator.rag.construidas --revisao`. Sem busca, sem recall, sem
+LLM. Lacres conferidos de novo: respostas b158e51b…, mapa 986b2c2d…, pacote
+b66b3af1… (inalterados).
+
+- **Validação:** 76 linhas, A01–A38 com uma L e uma P cada, 0 PULAR.
+- **Checagem de paráfrase (pré-registrada):** mediana L **0,793**, mediana P
+  **0,000**; condição P < L **PASSOU**. 24 das 38 P sem nenhum termo em comum
+  com o trecho. Normalização: `tokens()` do BM25 (`rag/text.py`), com as
+  stopwords do projeto ligadas e stemming; termos distintos da pergunta contra
+  o corpo da seção alvo.
+- **Alertas:** só A19L e A19P (a §3 do POP-03 dá 24 h de troca para frios).
+  Decisão: **MANTIDOS**. Motivo: a §3 trata do assunto, mas dá a resposta
+  errada para o caso; a resposta correta (fracionado a pedido do cliente não
+  tem troca, salvo defeito) só está na §7, que é o alvo. A pergunta segue com
+  resposta única.
+- **Casos de fronteira olhados pelo autor (A03P, A08P, A09L, A17P):** em todos,
+  só a seção alvo responde. Mantidos.
+- **Resultado:** 0 descartes (`descartes.yaml` com a lista vazia); N final =
+  38 L + 38 P.
+- **Desvio de processo registrado:** no passo 4, o assistente de código rodou
+  `git fetch --dry-run` (acesso à rede só do git, sem LLM, sem busca, sem dado
+  do teste). Sem efeito sobre as perguntas ou o mapa.
