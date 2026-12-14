@@ -42,7 +42,7 @@ flowchart LR
 | Etapa | O que faz | O número que a mede |
 |---|---|---|
 | 1. Supervisor | escolhe o especialista | 19/20 perguntas mandadas ao rag, nos dois motores: DeepSeek V3 ([Missão 8](docs/RAG.md#resultado-da-missão-8---relatorio-20112026--juiz-não-calibrado)) e `deepseek-flash` (campo `rag_acionado` nas 4 rodadas da [Medição B](orchestrator/fixtures/rag/parte3/b/)) |
-| 2. Busca | acha os 5 trechos mais úteis do manual | recall@5 de 16/17 (94%) ([Missão 6](docs/RAG.md#resultados--missão-6-contextual-retrieval)) |
+| 2. Busca | acha os 5 trechos mais úteis do manual | recall@5 de 16/17 (94%) ([Missão 6](docs/RAG.md#resultados--missão-6-contextual-retrieval)); **otimista**: com perguntas escritas por outro modelo e sem as palavras do manual, 13/38 (34%) no híbrido e 19/38 (50%) só no vetorial ([perguntas construídas](docs/RAG.md#resultado-da-medição-14122026)) |
 | 3. Ficha | o modelo extrai contexto, produto e valor; o código veta o que não bate | 93 e 94/100 no V3 ([Parte 2.2](docs/RAG.md#resultado-da-parte-22-24112026)) e 95 e 95/100 no `deepseek-flash` ([Parte 2.3](docs/RAG.md#resultado-da-parte-23-medido-em-24112026--passa)), num conjunto de 100 perguntas; zero erro nos critérios de segurança |
 | 4. Calculadora | compara o valor com a tabela do manual, em `Decimal` | oráculo independente: 874 de 874 casos ([Parte 1](docs/RAG.md#ferramenta-de-limites--parte-1-temperaturas-22112026)) |
 | 5. Redator | escreve a resposta usando a decisão da calculadora; quando ela não consegue verificar, pergunta ou diz que não dá para verificar, sem decidir sozinho | prova lacrada: v1 com 3 erros, v5 com 0 ([Medição C](docs/RAG.md#ferramenta-de-limites--parte-3--resultado-da-medição-c-25112026)) |
@@ -64,6 +64,11 @@ flowchart LR
 - **Uma variável por vez.** As missões mudam uma coisa de cada vez e comparam com a anterior. Exemplo:
   [Missão 9](docs/RAG.md#missão-9--formato-do-max-nas-respostas-pré-registro-antes-da-medição), que mudou só o
   formato.
+- **Perguntas construídas a partir do trecho.** Primeiro se escolhe o trecho do manual; depois outro modelo,
+  isolado (sem ver o mapa, o gabarito nem o código), escreve as perguntas. A ideia veio de um engenheiro no
+  LinkedIn. A 1ª tentativa foi descartada sem leitura por falta de isolamento. Exemplo:
+  [pré-registro](docs/RAG.md#perguntas-construídas--pré-registro-07122026-antes-de-existir-qualquer-pergunta)
+  e [coleta](docs/RAG.md#coleta-das-perguntas-07122026).
 
 ## Como conferir em 5 minutos
 
@@ -92,6 +97,9 @@ O último comando só lê arquivos versionados em `fixtures/rag/explore/mini-q02
 - **As amostras são pequenas:** 20 perguntas no [gabarito](orchestrator/fixtures/rag/gabarito.yaml) (17 com
   fonte), [prova lacrada](docs/RAG.md#exploração-com-subagentes-sem-api--prova-final-lacrada) de 10. Cada
   passo da busca é uma pergunta em 17: tendência, não prova estatística ([Resumo](docs/RAG.md#resumo-para-o-readme)).
+- **A busca depende das palavras do manual.** Quando a pergunta usa as palavras do trecho, acerta 38/38 nos
+  3 modos; quando não usa, o híbrido acerta 13/38. Nessas perguntas, o híbrido ficou abaixo do vetorial
+  sozinho (19/38) ([perguntas construídas](docs/RAG.md#resultado-da-medição-14122026)).
 - **Os motores mudaram no caminho:** DeepSeek V3 (via OpenRouter) até a Parte 2.2; `deepseek-flash` (API
   direta) na Parte 2.3 e na Parte 3. Números de motores diferentes não se comparam como se fossem o mesmo
   modelo ([emenda do motor](docs/RAG.md#emenda-de-24112026-antes-de-qualquer-resultado-da-medição-a-o-motor-deepseek-direto)).

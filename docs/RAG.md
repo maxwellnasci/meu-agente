@@ -3,10 +3,17 @@
 Status (25/11/2026): **ferramenta de limites concluída (Partes 1 a 3), e a v5 é o padrão do agente quando o
 rag está ligado.** O rag continua **desligado** por padrão e **sem deploy**.
 
+Concluído (14/12/2026): **perguntas construídas**. Com 76 perguntas escritas por outro modelo, o recall@5 foi
+38/38 nas literais em todos os modos, mas nas paráfrases ficou em 13/38 (34,2%) no híbrido, abaixo do vetorial
+sozinho (19/38); pela regra do pré-registro, o 16/17 passa a ser descrito como otimista. Ver
+[Resultado da medição (14/12/2026)](#resultado-da-medição-14122026).
+
 As 5 etapas do caminho de uma pergunta dentro do agente, cada uma com o número que a mede:
 1. **Supervisor** (decide quem cuida da pergunta): 19/20 roteadas para o `rag` na Missão 8. A q18 foi pelo
    caminho geral.
 2. **Busca / rag** (acha os 5 trechos do manual): recall@5 de **16/17 (94%)**, no híbrido com contexto.
+   **Otimista:** nas perguntas construídas sem as palavras do manual, 13/38 (34,2%) no híbrido e 19/38 (50,0%)
+   no vetorial ([Resultado da medição (14/12/2026)](#resultado-da-medição-14122026)).
 3. **Ficha** (o modelo extrai contexto, categoria e valor; o código confere com travas e vetos): **93 e
    94/100** na Parte 2.2 (DeepSeek V3) e **95 e 95/100** na Parte 2.3 (`deepseek-flash`). A segurança, b–e,
    ficou zero.
@@ -63,6 +70,12 @@ de 6 POPs):
 mostra uma tendência medida com uma regra fixada antes de cada medição, não uma
 melhora estatisticamente sólida. Ela mede só a **busca**: a qualidade das
 respostas é avaliada na Missão 8.
+
+**O 16/17 (94%) é otimista** (regra do pré-registro das perguntas construídas):
+o gabarito foi escrito à mão pelo autor. Com 76 perguntas escritas por outro
+modelo a partir do trecho, o híbrido acertou 38/38 nas literais, mas 13/38
+(34,2%) nas que não usam as palavras do manual; o vetorial sozinho, 19/38
+(50,0%). Ver [Resultado da medição (14/12/2026)](#resultado-da-medição-14122026).
 
 ## Objetivo
 
@@ -4475,7 +4488,8 @@ decidido na Missão 6, e do reranking, Missão 7):
 - Ligar `ORCHESTRATOR_RAG_ENABLED` em algum ambiente real só depois de
   resolver o índice na imagem (item acima).
 - Ajustes candidatos, **um por vez e medindo de novo**: modelo de embedding
-  (o vetorial é o modo mais fraco, 13/17), peso extra para códigos exatos e
+  (o vetorial é o modo mais fraco, 13/17 (no gabarito antigo; nas perguntas construídas em paráfrase foi o
+  melhor modo, 19/38 contra 13/38 do híbrido — ver [Resultado da medição 14/12/2026](#resultado-da-medição-14122026))), peso extra para códigos exatos e
   q10, que falha em tudo. Stopwords e stemming já foram medidos (Missão 4). Cuidado: com 17 perguntas, ajustar até o número
   subir é sobreajuste ao gabarito.
 - Verificar o `sqlite_vec.load()` no Python 3.11 do CI (primeiro push).
@@ -4486,6 +4500,12 @@ decidido na Missão 6, e do reranking, Missão 7):
   conftest e portanto também fica bloqueado) e o
   `test_rag_engine.py::test_importar_o_rag_nao_carrega_fastembed` (um
   `python -c` que só importa o pacote, num cwd vazio, **sem** o bloqueio).
+
+**Pendência nova (14/12/2026), das perguntas construídas:**
+- **Busca em perguntas parafraseadas:** o 13/38 é o novo ponto de partida.
+  Qualquer melhoria precisa de um conjunto NOVO de perguntas construídas,
+  lacrado do mesmo jeito; as 38 atuais não podem ser usadas para ajustar a
+  busca. Ver [Resultado da medição (14/12/2026)](#resultado-da-medição-14122026).
 
 ## Processo
 
@@ -4498,3 +4518,141 @@ Revisão adversária, sempre por outro modelo (Gemini, via Antigravity):
   BAIXOS, todos corrigidos em `fix/rag-revisao`, cada um com um teste que
   falhava antes da correção (ou, nos testes que não podiam falhar, falhando
   numa cópia com a proteção quebrada). Ver *2ª revisão adversária*.
+
+## Perguntas construídas — pré-registro (07/12/2026, antes de existir qualquer pergunta)
+
+Origem: crítica pública de um engenheiro (Jean Carlos Vargas) ao post de 01/12:
+o 19/20 e o 16/17 foram medidos contra um gabarito escrito à mão pelo autor.
+Proposta dele: escolher o trecho primeiro e escrever a pergunta depois, para a
+seção certa ser conhecida por construção.
+
+**Material lacrado neste commit:** pacote_gemini.md (sha256 b66b3af1b83710278e493682ea4b7d958c1b39c7408c9faa0418ef7d9be1d1ff),
+mapa_alvos.yaml (sha256 986b2c2d60bd27636988e2b7400ea842cf288ed3ede801e50e683b5ed5023f6c), gerador orchestrator/src/orchestrator/rag/construidas.py.
+38 seções = todos os chunks do manual menos os 6 preâmbulos e as 2 seções
+"Objetivo". Decisões de alvo (A12 aceita também POP-03 §5; A34 alvo único)
+registradas no mapa antes de qualquer pergunta.
+
+**Quem escreve as perguntas:** o Gemini (Antigravity), numa pasta FORA do
+repositório, contendo só o pacote_gemini.md. Ele não vê o mapa, o gabarito
+antigo, o código nem a busca. Duas perguntas por trecho: L (literal, pode usar
+as palavras do trecho) e P (paráfrase, sem os substantivos, verbos e números
+do trecho). A resposta dele é gravada como veio, com sha256, antes de qualquer
+outro passo.
+
+**Revisão do autor (antes de medir):** o autor lê cada pergunta junto do mapa
+e só pode DESCARTAR (nunca editar) uma pergunta que tenha mais de uma resposta
+no manual ou nenhuma. Cada descarte é registrado com o motivo, num commit,
+ANTES de rodar a busca. Perguntas PULAR também saem. O número final de L e de
+P entra no resultado.
+
+**Checagem de paráfrase (por código, sem LLM):** para cada pergunta, a fração
+das palavras de conteúdo (sem stopwords, normalizadas como no BM25) que
+aparecem no texto da seção alvo. Validade: a mediana de P tem de ser MENOR que
+a de L. Se não for, a comparação L × P é declarada inválida (o Gemini não
+parafraseou) e só o recall geral é reportado.
+
+**O que se mede:** recall@5 (acerto = a seção alvo, ou a aceita_tambem, entre
+os 5 primeiros trechos), com o índice padrão de hoje (contexto em ambos, como
+na Missão 6), nos 3 modos: bm25, vetorial e hibrido; separado por L e P.
+Determinístico e sem LLM: roda 2 vezes e os rankings têm de sair idênticos.
+
+**Hipóteses (reportadas qualquer que seja o resultado):**
+- H1: o bm25 perde mais de L para P do que o vetorial.
+- H2: em P, o híbrido fica >= ao melhor dos dois modos sozinhos.
+
+**Regra com consequência:** se o recall@5 do híbrido em P ficar abaixo de 80%,
+o 94% (16/17) da Missão 6 passa a ser descrito no README e no RAG.md como
+otimista, citando este resultado. Acima de 80%, o README ganha o número novo
+ao lado do antigo. Nenhum outro critério entra depois.
+
+**Custo:** zero de API (busca local).
+
+### Coleta das perguntas (07/12/2026)
+
+- **1ª tentativa DESCARTADA sem leitura:** o Antigravity estava aberto no
+  workspace do repositório (não na pasta isolada) e gravou o arquivo dentro de
+  `orchestrator/fixtures/rag/construidas/`, ao lado do `mapa_alvos.yaml`. Como
+  não há como provar que o mapa não foi visto, o arquivo foi movido sem ser
+  aberto para `~/Documentos/Kali Linux/lacre/construidas-descartada/`
+  (sha256 4062e4a9287111d57157160fefe20be64902141e7bf4965175564f26743e65c7) e
+  não entra em nenhuma medida. O git status confirmou que nada mais do
+  repositório foi alterado.
+- **2ª tentativa VÁLIDA:** Antigravity aberto só na pasta
+  `~/Documentos/Kali Linux/lacre/construidas` (fora do repo), modelo Gemini 4
+  Neon High. O prompt tinha um PASSO 0 obrigatório: o modelo informou o
+  caminho e listou a pasta (só `pacote_gemini.md`) antes de ler qualquer
+  coisa. O autor autorizou por escrito apenas: um `ls -la` dessa pasta, a
+  leitura do pacote e a escrita do arquivo de respostas. 76 linhas, 0 PULAR.
+- **Lacre:** `respostas_gemini.txt` sha256
+  b158e51b8ec8d16514824dfd91eb445a86d9404f278992f614158c3bebbb35ab; pacote
+  ainda b66b3af1b83710278e493682ea4b7d958c1b39c7408c9faa0418ef7d9be1d1ff
+  (inalterado).
+- **Lição de processo:** a instrução "use só a pasta" não basta; o isolamento
+  tem de ser do ambiente (workspace aberto só na pasta) e conferido por um
+  passo 0 antes do trabalho.
+
+### Revisão do autor (14/12/2026, antes de medir)
+
+Material: `orchestrator/fixtures/rag/construidas/revisao.md` (sha256
+af9cc8f04af29140b7cffc660c732567c441b2e9f37f7d33229f4d3875b5c5af), gerado por
+`python -m orchestrator.rag.construidas --revisao`. Sem busca, sem recall, sem
+LLM. Lacres conferidos de novo: respostas b158e51b…, mapa 986b2c2d…, pacote
+b66b3af1… (inalterados).
+
+- **Validação:** 76 linhas, A01–A38 com uma L e uma P cada, 0 PULAR.
+- **Checagem de paráfrase (pré-registrada):** mediana L **0,793**, mediana P
+  **0,000**; condição P < L **PASSOU**. 24 das 38 P sem nenhum termo em comum
+  com o trecho. Normalização: `tokens()` do BM25 (`rag/text.py`), com as
+  stopwords do projeto ligadas e stemming; termos distintos da pergunta contra
+  o corpo da seção alvo.
+- **Alertas:** só A19L e A19P (a §3 do POP-03 dá 24 h de troca para frios).
+  Decisão: **MANTIDOS**. Motivo: a §3 trata do assunto, mas dá a resposta
+  errada para o caso; a resposta correta (fracionado a pedido do cliente não
+  tem troca, salvo defeito) só está na §7, que é o alvo. A pergunta segue com
+  resposta única.
+- **Casos de fronteira olhados pelo autor (A03P, A08P, A09L, A17P):** em todos,
+  só a seção alvo responde. Mantidos.
+- **Resultado:** 0 descartes (`descartes.yaml` com a lista vazia); N final =
+  38 L + 38 P.
+- **Desvio de processo registrado:** no passo 4, o assistente de código rodou
+  `git fetch --dry-run` (acesso à rede só do git, sem LLM, sem busca, sem dado
+  do teste). Sem efeito sobre as perguntas ou o mapa.
+
+### Resultado da medição (14/12/2026)
+
+Rodado com `python -m orchestrator.rag.construidas --medir`, sem LLM, sem API e
+sem rede (processo num namespace de rede vazio, `unshare -rn`, com o modelo de
+embedding do cache local). Índice padrão da Missão 6 montado do zero a partir
+do corpus e de `fixtures/rag/contextos.json`: BM25 com stemming, contexto em
+ambos, `paraphrase-multilingual-MiniLM-L12-v2`, 46 chunks. Controles (não são
+critério): a `meta` é igual à do `data/rag_index.sqlite` da avaliação atual
+(inclusive o `contextos_sha256` 6abca59a…); as mesmas buscas numa cópia desse
+índice dão top 5 idênticos em 228/228 (pergunta, modo); e o híbrido no índice
+novo acerta 16/17 do gabarito antigo, o mesmo da Missão 6. 76 perguntas (0 descartes), 3 modos, k = 5. Acerto = a
+seção alvo do mapa (para o A12, também a `aceita_tambem`) entre os 5 primeiros.
+Resultado por pergunta: `orchestrator/fixtures/rag/construidas/resultado.yaml`.
+
+| recall@5 | L (literal) | P (paráfrase) |
+|---|---|---|
+| bm25 | 38/38 (100,0%) | 4/38 (10,5%) |
+| vetorial | 38/38 (100,0%) | 19/38 (50,0%) |
+| híbrido | 38/38 (100,0%) | 13/38 (34,2%) |
+
+- **H1** (o bm25 perde mais de L para P do que o vetorial): **SIM**. Queda do
+  bm25: 89,5 pontos (38/38 → 4/38). Queda do vetorial: 50,0 pontos (38/38 →
+  19/38).
+- **H2** (em P, o híbrido fica >= ao melhor dos dois sozinhos): **NÃO**. Híbrido
+  13/38 (34,2%); melhor sozinho: vetorial, 19/38 (50,0%).
+- **Regra com consequência:** o recall@5 do híbrido em P ficou **ABAIXO de 80%**
+  (34,2%). A consequência (README e RAG.md) ainda não foi aplicada.
+- **Determinismo:** a medição rodou 2 vezes, cada uma com um índice montado do
+  zero. Os top 5 saíram idênticos nas 228 combinações (pergunta, modo), e a `meta`
+  do índice também. O `--medir` foi executado mais uma vez (de novo 2 passadas,
+  cada uma com índice novo) e gravou o `resultado.yaml` byte a byte igual
+  (sha256 42e9a4ff…).
+- **Lacres** conferidos antes e depois: respostas b158e51b…, mapa 986b2c2d…,
+  pacote b66b3af1…, revisao.md af9cc8f0…, descartes.yaml 5df9e8a7…
+  (inalterados).
+
+Consequência aplicada (regra do pré-registro): README e RAG.md atualizados em
+14/12/2026.

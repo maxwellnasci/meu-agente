@@ -1,0 +1,211 @@
+# Mapa das perguntas construidas - RESPOSTA CERTA (o Gemini NAO ve este arquivo).
+#
+# GERADO por `python -m orchestrator.rag.construidas --gerar` - nao editar a
+# mao. `--conferir` (e tests/test_rag_construidas.py) refaz tudo a partir do
+# manual e falha se qualquer hash ou campo divergir.
+#
+# Cada secao "##" dos POPs de fixtures/rag/supermercado/ (chunk_corpus) virou
+# um trecho do pacote_gemini.md, com ID A01.. em ordem de arquivo e secao.
+# Excluidos: o preambulo do titulo "#" de cada POP e as secoes "Objetivo".
+#
+# alvos[].secao          texto exato do cabecalho, sem os "#" (mesmo formato
+#                        do secao_fonte do gabarito.yaml)
+# alvos[].sha256         sha256 do corpo da secao (ver sha256_de), igual ao
+#                        bloco do pacote sob "## Axx"
+# alvos[].aceita_tambem  outra secao que tambem conta como acerto (decisao
+#                        registrada em decidido_em, antes das perguntas)
+# alvos[].nota           decisao registrada sem secao extra
+# pacote_sha256          sha256 do arquivo pacote_gemini.md inteiro (bytes)
+
+data: '2026-12-07'
+commit: 5abf44e7f495a13f10a3a858f065d87136ab62c2
+corpus: orchestrator/fixtures/rag/supermercado
+n_secoes: 38
+pacote: orchestrator/fixtures/rag/construidas/pacote_gemini.md
+pacote_sha256: b66b3af1b83710278e493682ea4b7d958c1b39c7408c9faa0418ef7d9be1d1ff
+sha256_de: 'corpo da secao: texto do chunk sem a linha do cabecalho, com strip, em UTF-8, sem newline final'
+decidido_em: 2026-12-07, antes de existir qualquer pergunta
+excluidas:
+- arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: POP-01 — Recebimento de Mercadorias
+  motivo: 'preambulo do titulo #'
+- arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 1. Objetivo
+  motivo: secao Objetivo
+- arquivo: pop-02-validade-e-pereciveis.md
+  secao: POP-02 — Controle de Validade e Perecíveis
+  motivo: 'preambulo do titulo #'
+- arquivo: pop-02-validade-e-pereciveis.md
+  secao: 1. Objetivo
+  motivo: secao Objetivo
+- arquivo: pop-03-troca-e-devolucao.md
+  secao: POP-03 — Troca e Devolução
+  motivo: 'preambulo do titulo #'
+- arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: POP-04 — Abertura e Fechamento de Caixa
+  motivo: 'preambulo do titulo #'
+- arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: POP-05 — Higienização e Segurança Alimentar
+  motivo: 'preambulo do titulo #'
+- arquivo: pop-07-precos-e-promocoes.md
+  secao: POP-07 — Preços, Etiquetas e Promoções
+  motivo: 'preambulo do titulo #'
+alvos:
+- id: A01
+  arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 2. Horário da doca
+  sha256: 5d2a0011ca5e219ef208c3d9d49ce7732946d48bb0f4bc5f5f3ab58bdabf9205
+- id: A02
+  arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 3. Conferência da nota fiscal
+  sha256: 573da25ade7f331fbcc2366575555aa8e6dddee6c52fe8777dad809d5f96b8c4
+- id: A03
+  arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 4. Temperatura na chegada
+  sha256: 101cc2ce812df6118d6b53f8f78f3778065147df825ccea18e72dc4a675d0100
+- id: A04
+  arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 5. Validade mínima na entrada
+  sha256: 4f1498340a4dda9d9cb92356d8b399edff5749585e320a703701d4ad002401e9
+- id: A05
+  arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 6. Avarias na doca
+  sha256: 73d93f1b75a91aa40a3da6d47f1bc49e7e0358fd8022b17f0a14c6fcb8a6ae38
+- id: A06
+  arquivo: pop-01-recebimento-de-mercadorias.md
+  secao: 7. Prazo para guardar
+  sha256: d45a0e3c949d3d6f9127c2ea7c414363c2cf3b2e2d108d185b8d85bd858542c1
+- id: A07
+  arquivo: pop-02-validade-e-pereciveis.md
+  secao: 2. Ronda diária de validade
+  sha256: 7f82bfa6b77423fe64f73e42ad9c6bf66adb8aba2f39dc01602dd02aae40905f
+- id: A08
+  arquivo: pop-02-validade-e-pereciveis.md
+  secao: 3. Rebaixa de preço por proximidade do vencimento
+  sha256: 9db3ab3b9cdb24a88cd230b3603e61af93fa0dc97a6126d5417ff94b95f7588b
+- id: A09
+  arquivo: pop-02-validade-e-pereciveis.md
+  secao: 4. Retirada de vencidos
+  sha256: 4d8b7ce54053eb82c984f605efa5ca9bc1957f124a6df650ca74804468551ea6
+- id: A10
+  arquivo: pop-02-validade-e-pereciveis.md
+  secao: 5. Regra PVPS na reposição
+  sha256: baad3cf4d414ba3bb6bcfbfabd7336d7e3aeb8dc482d655aa90682fd75fb507d
+- id: A11
+  arquivo: pop-02-validade-e-pereciveis.md
+  secao: 6. Doação de excedentes
+  sha256: 9f9cccff31787072fd8dee330470a24639235544982e41f66256e6ecf0d97298
+- id: A12
+  arquivo: pop-02-validade-e-pereciveis.md
+  secao: 7. Cliente encontrou produto vencido na gôndola
+  sha256: 85f7251722b5aa26b2a9c8a45394ca53f908a12c4e36f4935d41ca9808638c37
+  aceita_tambem:
+  - arquivo: pop-03-troca-e-devolucao.md
+    secao: 5. Produto vencido vendido pela loja
+    sha256: a7de71c4562d9e1b227168eeba9c01c52801c4959d4eaad62ab237a10b34fcc0
+  motivo: o próprio texto do manual remete a essa seção (POP-03, seção "Produto vencido vendido pela loja")
+- id: A13
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 1. Onde é feita a troca
+  sha256: b0c10cfed4854035aed8a022e5626c01e686edd571af32814864dd1319926b4f
+- id: A14
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 2. Documento obrigatório
+  sha256: c4eb6f325b86b3059b276d6045264f6cd7a6a24a69c95262c8cd8eb4aec9c876
+- id: A15
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 3. Prazo de troca — produtos perecíveis
+  sha256: 17b829dc56303ff5fae5f10b911d3969e7dec2b42dc69583a05f3dd3cf8a2db2
+- id: A16
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 4. Prazo de troca — produtos não perecíveis
+  sha256: edc007a530e75ea5ae0d9e1fb7953522b1cbadfd4db7a5bd2a3f225d023461cb
+- id: A17
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 5. Produto vencido vendido pela loja
+  sha256: a7de71c4562d9e1b227168eeba9c01c52801c4959d4eaad62ab237a10b34fcc0
+- id: A18
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 6. Forma de reembolso
+  sha256: 47f94b1f8aa33428e85f66cc08ab41913de2d903ff6833b3ce50c99f75f04af1
+- id: A19
+  arquivo: pop-03-troca-e-devolucao.md
+  secao: 7. O que não tem troca
+  sha256: 0275909eda80e487e008fd3cf77bd944cac906ab7038acf2c91329a2f63f08c5
+- id: A20
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 1. Abertura do caixa
+  sha256: f7f3ade3bebd07505a072bba9e60ee46f2855859b5080e3ec727b519863f9a8c
+- id: A21
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 2. Sangria
+  sha256: c3e2910140f87927c474f68ebec702cfe14a3c3c58aabfde1e9bc0e0a0831547
+- id: A22
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 3. Pagamentos aceitos
+  sha256: 01bdfc9a9439816963d039635ff770b02fe201de85499238efe4be817bea311c
+- id: A23
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 4. Cancelamento de item e de cupom
+  sha256: 69d66c17e3b5483a5ced8066bab336ccabe2669a1545d20f9155c25999403da8
+- id: A24
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 5. Fechamento do caixa
+  sha256: f08065d4e6153b302459d07ad693ffa560a864e36116706e0e133d5e58e21e4e
+- id: A25
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 6. Diferença de caixa
+  sha256: 7b9cdafeebc1d755cc321e842605977474917897fef65112afa716d68d35710d
+- id: A26
+  arquivo: pop-04-abertura-e-fechamento-de-caixa.md
+  secao: 7. Moeda falsa
+  sha256: 617486b8ad2547e5283b701f4f0d62c52133f34fabcbf8d6ee66527909e9d5ea
+- id: A27
+  arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: 1. Higiene pessoal dos manipuladores
+  sha256: f83d58f08fa88fb9ddf010760386282b95223de7485ee202ea77e48ca1e35e4d
+- id: A28
+  arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: 2. Diluição dos produtos de limpeza
+  sha256: 01ea5112c45a70d388a4017c3918cf8e7b48a412402f2afaadd5790bf8ce389c
+- id: A29
+  arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: 3. Cronograma de limpeza
+  sha256: 81dca54928c21b5b193ef3b707388d1989d0b21edc5efa87ef6c5ebafd594740
+- id: A30
+  arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: 4. Temperatura de armazenamento e exposição
+  sha256: ec68c79f687be42fc67ef454459ccc535a68ff464aaa9000c56a58e86040c521
+- id: A31
+  arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: 5. Controle de pragas
+  sha256: 2d587ad5d3d99863c621e1e26f395de53e096da50f70597eb273df0a85d83e8e
+- id: A32
+  arquivo: pop-05-higienizacao-e-seguranca-alimentar.md
+  secao: 6. Descongelamento
+  sha256: 8290b55d56ffd1012dc175420758db419c78aab6cd8b6d8314596b3c5f78d3c8
+- id: A33
+  arquivo: pop-07-precos-e-promocoes.md
+  secao: 1. Atualização de preços
+  sha256: 8b9bec73e8c0dbcf12420e8921023cf206b5c8d2e93326ce9e98e2687eb22941
+- id: A34
+  arquivo: pop-07-precos-e-promocoes.md
+  secao: 2. Cores das etiquetas
+  sha256: 09b802b1cff28363ff7b8d3c51a771fa57112c378798b98b836d6b88688bb507
+  nota: 'o texto cita o POP-02 numa tabela; decisão: manter alvo único (sem aceita_tambem)'
+- id: A35
+  arquivo: pop-07-precos-e-promocoes.md
+  secao: 3. Divergência entre etiqueta e caixa
+  sha256: 7e048dedfe9350915f43a11527375a1d867e1d18e8cacb1711f93e23887ce0b9
+- id: A36
+  arquivo: pop-07-precos-e-promocoes.md
+  secao: 4. Encarte semanal
+  sha256: 80c7f3e914cc19449f4477351c353740ba246dcd065fb407af5a23bb388b532d
+- id: A37
+  arquivo: pop-07-precos-e-promocoes.md
+  secao: 5. Leve 3, Pague 2 e promoções por quantidade
+  sha256: 75d2d5a60dd1eea46780f6f40188e89b0a849b9d21a7f88cddbdb88535d198f5
+- id: A38
+  arquivo: pop-07-precos-e-promocoes.md
+  secao: 6. Preço de produto sem etiqueta
+  sha256: 730b4d34909c06dd589f08f8a30b321d51c7663d4847bcb68740da75663ef625

@@ -1,0 +1,76 @@
+A01L: Quanto tempo cada caminhão pode ficar na doca e o que acontece se passar desse limite?
+A01P: Ei, se a carreta demorar demais pra descarregar, ela perde a vez?
+A02L: Qual é a divergência de quantidade aceita na conferência da nota fiscal com o pedido de compra e onde ela é anotada?
+A02P: Chegou menos mercadoria do que a gente encomendou, até quanto de falta dá pra liberar ou já manda de volta?
+A03L: Qual é a temperatura máxima aceita no recebimento de congelados, carnes resfriadas, laticínios e frios fatiados, e quando um congelado é recusado mesmo dentro da temperatura?
+A03P: Os potes de iogurte que acabaram de chegar no baú vieram morninhos, até quantos graus ainda pode entrar ou já barra?
+A04L: Qual é a validade restante mínima exigida no recebimento para perecíveis e para não perecíveis?
+A04P: Gente, veio um lote de arroz e macarrão perto de vencer, com quanto tempo de folga no prazo dá pra deixar entrar?
+A05L: O que fazer quando uma avaria é descoberta depois de assinado o canhoto e qual código de quebra deve ser lançado?
+A05P: Opa, só percebi que uns pacotes vieram rasgados agora que o caminhoneiro já saiu com o recibo dele, ainda consigo devolver ou como dou baixa nisso?
+A06L: Depois da conferência, qual é o tempo máximo entre a doca e a câmara para congelados, resfriados e mercearia seca?
+A06P: Terminei de checar os paletes de carne que desceram do caminhão, até quando dá pra guardar no estoque gelado?
+A07L: Em quais horários acontece a ronda de validade, quais setores cada uma cobre e até que horas o Formulário F-12 é entregue ao encarregado de perecíveis?
+A07P: Quando a gente passa checando o vencimento dos produtos nas prateleiras e quais seções a gente olha depois do almoço?
+A08L: Qual é o desconto da rebaixa para carnes resfriadas e para laticínios e frios faltando 3 dias para vencer, e quem pode aplicar a rebaixa?
+A08P: Tem uns iogurtes pertinho de passar do prazo, quanto a gente abate no preço e quem cuida de colar o adesivo?
+A09L: Até que horas o produto no dia do vencimento sai da gôndola, qual código de quebra usar e o que acontece se o lançamento não for feito no mesmo dia?
+A09P: Esqueci de dar baixa hoje nuns pacotes fora do prazo que tirei da prateleira, dá algum problema na contagem se eu deixar pra amanhã?
+A10L: Na reposição das gôndolas do Bom Preço, a regra é PVPS ou PEPS e como os produtos são organizados?
+A10P: Quando abasteço a prateleira com caixa nova, olho qual lote estraga antes ou qual veio ontem pra botar no fundo?
+A11L: Em quais dias e horário acontece a coleta de doações e o que fazer com a sobra de padaria feita na loja nos outros dias?
+A11P: E os pães que ninguém comprou até fechar hoje na quarta, a gente junta pro pessoal da caridade buscar ou joga fora?
+A12L: O que o operador ou fiscal deve fazer se o cliente encontrar um produto vencido antes de pagar, e quem precisa ser avisado no mesmo turno?
+A12P: O freguês achou essa bandeja passada do prazo antes de passar no caixa, posso só buscar outra boa pra ele ou chamo a chefia?
+A13L: Onde são feitas as trocas e devoluções e qual é o horário de funcionamento desse balcão?
+A13P: Uma moça quer substituir uma mercadoria que comprou aqui, eu resolvo no PDV mesmo ou mando pra outro setor, e que horas lá abre e fecha?
+A14L: O que fazer quando o cliente quer trocar um produto sem cupom fiscal e sem CPF localizado na compra?
+A14P: O freguês perdeu o papelzinho do caixa e também não cadastrou o documento dele na hora de pagar, ainda dá pra substituir a mercadoria ou qual o jeito?
+A15L: Qual é o prazo para troca de carne e frango e a loja aceita apenas foto do produto?
+A15P: Um senhor veio reclamar que o bife que levou ontem estragou, mas só mostrou a imagem no celular e jogou a peça fora, a gente substitui assim mesmo?
+A16L: Qual é o prazo de troca por arrependimento e por defeito em itens de mercearia seca, bebidas, limpeza, higiene e bazar, e o que orientar para eletroportáteis depois de 30 dias?
+A16P: Uma moça levou um liquidificador daqui faz uns dois meses e parou de funcionar agora, a loja ainda troca ou ela tem que procurar a marca?
+A17L: Qual é o prazo de troca ou reembolso se o cliente comprou um produto já vencido e qual benefício ele recebe como pedido de desculpas?
+A17P: Eita, o freguês voltou depois de semanas mostrando que o biscoito já tava fora da validade quando levou daqui, além de devolver o dinheiro ele ganha algum crédito?
+A18L: Até qual valor o reembolso de compra no dinheiro ou Pix é feito em dinheiro no balcão e por quantos dias vale o vale-troca?
+A18P: A moça pagou em espécie e desistiu da mercadoria, até quanto a gente entrega na hora em notas e quanto tempo dura se ela preferir ficar com o voucher?
+A19L: A loja aceita troca de cartões-presente, recargas de celular ou produtos fracionados no balcão de frios por pedido do cliente?
+A19P: O rapaz mandou cortar presunto na balança, levou pra casa e agora quer devolver porque desistiu, mas não tá estragado — a gente troca isso?
+A20L: Como é dividido o fundo de troco de R$ 200,00 na abertura de caixa e qual formulário o operador e o tesoureiro assinam?
+A20P: É meu dia de estrear atendendo no checkout, quanto tempo mais cedo preciso bater o ponto e o que eu confiro nos aparelhos antes de liberar a fila?
+A21L: A partir de qual valor em dinheiro na gaveta o PDV bloqueia novas vendas em dinheiro e para onde vai o malote da sangria?
+A21P: Gente, o terminal travou e não libera pagamento em espécie, com qual montante isso ocorre e quem vem buscar as notas acumuladas?
+A22L: A loja aceita cheque e quais são as condições de parcelamento no cartão de crédito?
+A22P: O freguês quer saber se dá pra dividir a conta dele sem acréscimo e a partir de quanto a gente libera isso?
+A23L: Quando o cancelamento de item ou cupom exige senha do fiscal de caixa e a partir de qual valor precisa também da assinatura do gerente de loja?
+A23P: Bati um produto errado aqui mas ainda não fechei a conta do cliente, consigo estornar eu mesmo ou tenho que chamar a chefia?
+A24L: Qual relatório o operador imprime ao encerrar o turno no PDV e o que ele entrega ao tesoureiro junto com o Formulário F-02?
+A24P: Tô acabando meu expediente no terminal agora, qual papel eu puxo da máquina e o que eu levo lá pra sala do cofre conferir comigo?
+A25L: O que acontece quando há diferença acima de R$ 50,00 no fechamento do caixa e quando o operador vai para reciclagem obrigatória de 4 horas?
+A25P: Errei a conta da gaveta no fim do expediente, até quanto não dá nada e se repetir várias vezes eu tenho que fazer algum treinamento?
+A26L: O que o operador faz ao identificar uma nota suspeita com a caneta detectora e para onde a nota é encaminhada depois?
+A26P: Acho que o freguês pagou com cédula falsa aqui, como eu testo e se der problema eu deixo ele levar de volta ou retenho?
+A27L: Quais adornos são proibidos na área de manipulação de alimentos e o que o manipulador deve fazer se estiver com febre ou ferida na mão?
+A27P: Fiz um corte no dedo e acordei passando mal do estômago, posso trabalhar preparando comida hoje ou tenho que comunicar o responsável antes de começar?
+A28L: Qual produto, diluição e tempo de contato são usados na sanitização de hortifrúti e o que nunca se deve misturar com cloro?
+A28P: Pessoal, vou higienizar as frutas e verduras aqui, quanto da solução desinfetante eu coloco na água e quanto ficam de molho?
+A29L: Com que frequência os fatiadores de frios e as câmaras frias devem ser higienizados e onde cada limpeza é registrada?
+A29P: Acabei de cortar mortadela na máquina e agora o cliente pediu mussarela, já tenho que lavar o aparelho de novo ou dá pra esperar?
+A30L: Quais são as faixas de temperatura das câmaras e expositores, em quais horários são anotadas na Planilha P-06 e o que fazer se o expositor ficar fora da faixa por mais de 2 horas?
+A30P: A geladeira dos iogurtes deu pane e ficou morna um tempão aqui na loja, quando consertar eu posso deixar as mercadorias lá mesmo ou alguém precisa liberar?
+A31L: De quanto em quanto tempo é feita a dedetização e desratização, onde fica o certificado e o que fazer ao ver sinal de praga?
+A31P: Socorro, vi uma barata correndo perto do estoque agora, pra quem eu ligo e precisa fechar o corredor?
+A32L: Onde deve ser feito o descongelamento, se o produto descongelado pode ser recongelado e qual a validade máxima da nova etiqueta?
+A32P: Tirei umas peças de frango do freezer, dá pra botar embaixo da torneira pra amolecer rápido e se sobrar consigo guardar no gelo de novo?
+A33L: A que horas os preços novos chegam do escritório central e até que horas o repositor deve trocar as etiquetas alteradas na área de venda?
+A33P: Quando a matriz manda os valores atualizados pra cá e até quando preciso substituir os cartazes nas prateleiras de manhã cedo?
+A34L: Qual é o significado das etiquetas branca, amarela, vermelha e verde?
+A34P: Pessoal, esqueci a diferença entre os tons das plaquinhas na prateleira, qual que a gente usa pro clube da loja?
+A35L: O que fazer quando o preço da gôndola for menor que o do caixa, qual formulário o fiscal preenche e em quanto tempo o repositor corrige a etiqueta?
+A35P: Passou um sabão no leitor mais alto do que vinha marcado na prateleira, eu cobro o valor mais baixo mesmo e quem libera a mudança no terminal?
+A36L: De que dia a que dia vale o encarte, quando são montadas as pontas de gôndola e qual é o limite de compra por CPF por dia?
+A36P: Um freguês quer levar um fardo inteiro do mesmo refrigerante que entrou no tabloide da semana, tem teto de quantas garrafas ele pode passar?
+A37L: Na promoção "Leve 3, Pague 2", itens de marcas diferentes combinam e o que o operador faz se o PDV não aplicar o desconto automaticamente?
+A37P: A moça pegou sabonetes de fabricantes variados praquela promoção de comprar vários e sair brinde, dá pra misturar ou só se o cartazinho avisar?
+A38L: Quando um produto está sem etiqueta, como o operador consulta o preço no PDV e quem o fiscal avisa para colocar a etiqueta em até 30 minutos?
+A38P: O cliente trouxe um pote sem nada marcando quanto custa na prateleira, como eu vejo o valor no terminal e qual o prazo pra alguém ir lá pôr o papelzinho?
