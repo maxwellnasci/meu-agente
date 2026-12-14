@@ -167,3 +167,84 @@ def test_revisao_recusa_lacre_violado(tmp_path):
     md, _, problemas = montar_revisao(CORPUS, saida)
     assert md == ""
     assert any(p.startswith(f"lacre violado: {RESPOSTAS}") for p in problemas), problemas
+
+
+# ---------------------------------------------------------------------------
+# Passo 5: medicao (--medir). Sem modelo de embedding: so a logica e a
+# consistencia do resultado.yaml gravado (a medicao real roda fora do pytest).
+# ---------------------------------------------------------------------------
+
+from orchestrator.rag.construidas import (
+    FORA,
+    LACRES,
+    MODOS_MEDIDOS,
+    RESULTADO,
+    acerto,
+    hipoteses,
+    perguntas_medidas,
+    resumir,
+)
+
+
+def test_acerto_vale_alvo_ou_aceita_tambem_no_top5():
+    alvo, extra, outra = ("a.md", "1. X"), ("b.md", "5. Y"), ("c.md", "2. Z")
+    assert acerto([outra, alvo], [alvo, extra]) == (2, alvo)
+    assert acerto([outra, extra, alvo], [alvo, extra]) == (2, extra)  # a melhor posicao, qualquer aceita
+    assert acerto([outra] * 5 + [alvo], [alvo]) == (None, None)  # 6a posicao = fora do top 5
+
+
+def test_perguntas_medidas_sao_as_76_com_aceita_tambem_do_mapa():
+    perguntas, n_descartes, problemas = perguntas_medidas(CORPUS, SAIDA)
+    assert problemas == [] and n_descartes == 0 and len(perguntas) == 76
+    a12 = [p for p in perguntas if p["alvo"] == "A12"]
+    assert all(len(p["aceitas"]) == 2 for p in a12)
+    assert all(len(p["aceitas"]) == 1 for p in perguntas if p["alvo"] != "A12")
+
+
+def test_perguntas_medidas_tira_os_descartes(tmp_path):
+    saida = tmp_path / "construidas"
+    shutil.copytree(SAIDA, saida)
+    (saida / DESCARTES).write_text('- {id: A07P, motivo: "teste"}\n', encoding="utf-8")
+    perguntas, n_descartes, problemas = perguntas_medidas(CORPUS, saida)
+    assert problemas == [] and n_descartes == 1 and len(perguntas) == 75
+    assert "A07P" not in {p["id"] for p in perguntas} and "A07L" in {p["id"] for p in perguntas}
+
+
+def test_hipoteses_seguem_o_pre_registro():
+    resumo = {"bm25": {"L": (38, 38), "P": (20, 38)}, "vetorial": {"L": (30, 38), "P": (25, 38)},
+              "hibrido": {"L": (38, 38), "P": (31, 38)}}
+    h = hipoteses(resumo)
+    assert h["H1"]["resultado"] == "SIM"  # bm25 cai 18/38, vetorial 5/38
+    assert h["H2"]["resultado"] == "SIM"  # 31 >= max(20, 25)
+    assert h["regra_80"]["resultado"] == "ACIMA de 80%"  # 31/38 = 81,6%
+    resumo["hibrido"]["P"] = (30, 38)  # 78,9%
+    assert hipoteses(resumo)["regra_80"]["resultado"] == "ABAIXO de 80%"
+    resumo["hibrido"]["P"] = (24, 38)
+    assert hipoteses(resumo)["H2"]["resultado"] == "NAO"
+    resumo["vetorial"]["L"] = (38, 38)
+    resumo["vetorial"]["P"] = (20, 38)  # mesma queda que o bm25: H1 exige perder MAIS
+    assert hipoteses(resumo)["H1"]["resultado"] == "NAO"
+
+
+def test_resultado_yaml_bate_com_as_proprias_linhas_e_com_o_mapa():
+    """Cada posicao e refeita a partir do top5 gravado e das secoes aceitas do
+    mapa; o recall e as hipoteses sao refeitos a partir das linhas."""
+    doc = yaml.safe_load((SAIDA / RESULTADO).read_text(encoding="utf-8"))
+    perguntas, _, _ = perguntas_medidas(CORPUS, SAIDA)
+    aceitas = {p["id"]: p["aceitas"] for p in perguntas}
+    chaves = {f"{c.arquivo} :: {c.secao}" for c in chunk_corpus(CORPUS, COLECAO)}
+    assert doc["lacres"] == LACRES
+    assert doc["indice"]["contexto_em"] == "ambos" and doc["indice"]["k"] == 5
+    linhas = doc["resultados"]
+    assert sorted((x["id"], x["modo"]) for x in linhas) == sorted((p, m) for p in aceitas for m in MODOS_MEDIDOS)
+    for x in linhas:
+        assert len(x["top5"]) == 5 and set(x["top5"]) <= chaves
+        top = [tuple(k.split(" :: ", 1)) for k in x["top5"]]
+        pos, _ = acerto(top, aceitas[x["id"]])
+        assert x["posicao"] == (pos if pos else FORA), x["id"]
+    resumo = resumir(linhas)
+    for m in MODOS_MEDIDOS:
+        for t in "LP":
+            a, n = resumo[m][t]
+            assert doc["recall_at_5"][m][t].startswith(f"{a}/{n} ")
+    assert doc["hipoteses"] == hipoteses(resumo)

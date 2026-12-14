@@ -1,0 +1,2108 @@
+# Resultado da medicao das perguntas construidas (passo 5) - GERADO por
+# `python -m orchestrator.rag.construidas --medir`; nao editar a mao.
+#
+# Indice padrao (Missao 6): BM25 com stemming + embedding local, contexto em
+# ambos, montado do zero a partir do corpus e de fixtures/rag/contextos.json.
+# Acerto = a secao alvo do mapa (ou a aceita_tambem) entre os 5 primeiros.
+# posicao = melhor posicao de uma secao aceita no top 5, ou "fora do top 5".
+# A medicao roda 2 vezes (2 indices montados do zero) e so grava se os top 5
+# de todas as (pergunta, modo) sairem identicos.
+
+indice:
+  schema_version: '2'
+  model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  dim: '384'
+  n_chunks: '46'
+  bm25_stopwords: '0'
+  bm25_stemming: '1'
+  contexto_em: ambos
+  contextos_sha256: 6abca59a20f2a6ced6f79adc2ac7dd57c19d47233a852e127dcc7d58789fa572
+  k: 5
+  montado_de: fixtures/rag/supermercado + fixtures/rag/contextos.json (do zero)
+lacres:
+  pacote_gemini.md: b66b3af1b83710278e493682ea4b7d958c1b39c7408c9faa0418ef7d9be1d1ff
+  mapa_alvos.yaml: 986b2c2d60bd27636988e2b7400ea842cf288ed3ede801e50e683b5ed5023f6c
+  respostas_gemini.txt: b158e51b8ec8d16514824dfd91eb445a86d9404f278992f614158c3bebbb35ab
+descartes: 0
+n_perguntas:
+  L: 38
+  P: 38
+determinismo: 2 passadas, cada uma com indice montado do zero; top 5 identicos nas 228 (pergunta, modo) e meta do indice identica
+controle_gabarito_hibrido: '16/17 (Missao 6: 16/17); controle, nao criterio'
+recall_at_5:
+  bm25:
+    L: 38/38 (100,0%)
+    P: 4/38 (10,5%)
+  vetorial:
+    L: 38/38 (100,0%)
+    P: 19/38 (50,0%)
+  hibrido:
+    L: 38/38 (100,0%)
+    P: 13/38 (34,2%)
+hipoteses:
+  H1:
+    pergunta: o bm25 perde mais de L para P do que o vetorial?
+    queda_bm25_pp: 89.5
+    queda_vetorial_pp: 50.0
+    resultado: SIM
+  H2:
+    pergunta: em P, o hibrido fica >= ao melhor dos dois modos sozinhos?
+    hibrido_P: 13/38 (34,2%)
+    melhor_sozinho_P: 50.0
+    resultado: NAO
+  regra_80:
+    hibrido_P_pct: 34.2
+    resultado: ABAIXO de 80%
+resultados:
+- id: A01L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A01P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A02L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A02P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+- id: A03L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+- id: A03P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+- id: A04L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A04P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A05L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+- id: A05P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+- id: A06L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+- id: A06P
+  modo: bm25
+  posicao: 4
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+- id: A07L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A07P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+- id: A08L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+- id: A08P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A09L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A09P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A10L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+- id: A10P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+- id: A11L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+- id: A11P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+- id: A12L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+- id: A12P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A13L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+- id: A13P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+- id: A14L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+- id: A14P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+  - 'pop-07-precos-e-promocoes.md :: POP-07 — Preços, Etiquetas e Promoções'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A15L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A15P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: POP-07 — Preços, Etiquetas e Promoções'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A16L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A16P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+- id: A17L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+- id: A17P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A18L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+- id: A18P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+- id: A19L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+- id: A19P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+- id: A20L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A20P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+- id: A21L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A21P
+  modo: bm25
+  posicao: 4
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+- id: A22L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A22P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A23L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+- id: A23P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A24L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A24P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A25L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A25P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A26L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+- id: A26P
+  modo: bm25
+  posicao: 3
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+- id: A27L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+- id: A27P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: POP-05 — Higienização e Segurança Alimentar'
+- id: A28L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A28P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A29L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+- id: A29P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+- id: A30L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+- id: A30P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A31L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A31P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+- id: A32L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+- id: A32P
+  modo: bm25
+  posicao: 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+- id: A33L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A33P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: POP-07 — Preços, Etiquetas e Promoções'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+- id: A34L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 2. Cores das etiquetas'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+- id: A34P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A35L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+- id: A35P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A36L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-07-precos-e-promocoes.md :: 2. Cores das etiquetas'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A36P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A37L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+- id: A37P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A38L
+  modo: bm25
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A38P
+  modo: bm25
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A01L
+  modo: vetorial
+  posicao: 2
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A01P
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A02L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+- id: A02P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+- id: A03L
+  modo: vetorial
+  posicao: 2
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+- id: A03P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A04L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A04P
+  modo: vetorial
+  posicao: 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+- id: A05L
+  modo: vetorial
+  posicao: 3
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+- id: A05P
+  modo: vetorial
+  posicao: 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+- id: A06L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A06P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+- id: A07L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+- id: A07P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A08L
+  modo: vetorial
+  posicao: 3
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A08P
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A09L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A09P
+  modo: vetorial
+  posicao: 3
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A10L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+- id: A10P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A11L
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A11P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A12L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+- id: A12P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A13L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A13P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+- id: A14L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+- id: A14P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A15L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A15P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A16L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A16P
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+- id: A17L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A17P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A18L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A18P
+  modo: vetorial
+  posicao: 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+- id: A19L
+  modo: vetorial
+  posicao: 3
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A19P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+- id: A20L
+  modo: vetorial
+  posicao: 2
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+- id: A20P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A21L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A21P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A22L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+- id: A22P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A23L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+- id: A23P
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+- id: A24L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A24P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A25L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A25P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A26L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A26P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A27L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+- id: A27P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+- id: A28L
+  modo: vetorial
+  posicao: 2
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+- id: A28P
+  modo: vetorial
+  posicao: 2
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+- id: A29L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A29P
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A30L
+  modo: vetorial
+  posicao: 4
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A30P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+- id: A31L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+- id: A31P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: POP-04 — Abertura e Fechamento de Caixa'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A32L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+- id: A32P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A33L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A33P
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A34L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 2. Cores das etiquetas'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A34P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A35L
+  modo: vetorial
+  posicao: 2
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A35P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A36L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A36P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A37L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A37P
+  modo: vetorial
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: POP-05 — Higienização e Segurança Alimentar'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+- id: A38L
+  modo: vetorial
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A38P
+  modo: vetorial
+  posicao: 3
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A01L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A01P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A02L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A02P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A03L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A03P
+  modo: hibrido
+  posicao: 2
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A04L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 1. Objetivo'
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 1. Objetivo'
+- id: A04P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A05L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A05P
+  modo: hibrido
+  posicao: 4
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A06L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A06P
+  modo: hibrido
+  posicao: 3
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+- id: A07L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+- id: A07P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A08L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+- id: A08P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+- id: A09L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+- id: A09P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A10L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 5. Regra PVPS na reposição'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+- id: A10P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A11L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+- id: A11P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+- id: A12L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A12P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A13L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A13P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+- id: A14L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+- id: A14P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A15L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+- id: A15P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: POP-07 — Preços, Etiquetas e Promoções'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A16L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+- id: A16P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A17L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+- id: A17P
+  modo: hibrido
+  posicao: 3
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+- id: A18L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 1. Onde é feita a troca'
+- id: A18P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A19L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+- id: A19P
+  modo: hibrido
+  posicao: 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+- id: A20L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A20P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A21L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A21P
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 3. Conferência da nota fiscal'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+- id: A22L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 3. Pagamentos aceitos'
+  - 'pop-03-troca-e-devolucao.md :: 6. Forma de reembolso'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A22P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A23L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A23P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+- id: A24L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A24P
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+- id: A25L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A25P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+- id: A26L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 5. Fechamento do caixa'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A26P
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A27L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+- id: A27P
+  modo: hibrido
+  posicao: 4
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+- id: A28L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A28P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A29L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+- id: A29P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A30L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 4. Temperatura de armazenamento e exposição'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-01-recebimento-de-mercadorias.md :: 2. Horário da doca'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A30P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+- id: A31L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 5. Controle de pragas'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-01-recebimento-de-mercadorias.md :: 6. Avarias na doca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+- id: A31P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 7. Moeda falsa'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 3. Cronograma de limpeza'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A32L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 5. Validade mínima na entrada'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+- id: A32P
+  modo: hibrido
+  posicao: 2
+  top5:
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 6. Descongelamento'
+  - 'pop-01-recebimento-de-mercadorias.md :: 7. Prazo para guardar'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A33L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+- id: A33P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 3. Prazo de troca — produtos perecíveis'
+- id: A34L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 2. Cores das etiquetas'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+- id: A34P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 1. Atualização de preços'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+- id: A35L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 1. Abertura do caixa'
+- id: A35P
+  modo: hibrido
+  posicao: 4
+  top5:
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 6. Diferença de caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A36L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 4. Encarte semanal'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-03-troca-e-devolucao.md :: 2. Documento obrigatório'
+  - 'pop-02-validade-e-pereciveis.md :: 2. Ronda diária de validade'
+  - 'pop-03-troca-e-devolucao.md :: 4. Prazo de troca — produtos não perecíveis'
+- id: A36P
+  modo: hibrido
+  posicao: fora do top 5
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-03-troca-e-devolucao.md :: 7. O que não tem troca'
+  - 'pop-01-recebimento-de-mercadorias.md :: 4. Temperatura na chegada'
+  - 'pop-02-validade-e-pereciveis.md :: 6. Doação de excedentes'
+- id: A37L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-02-validade-e-pereciveis.md :: 3. Rebaixa de preço por proximidade do vencimento'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 4. Cancelamento de item e de cupom'
+- id: A37P
+  modo: hibrido
+  posicao: 5
+  top5:
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 1. Higiene pessoal dos manipuladores'
+  - 'pop-05-higienizacao-e-seguranca-alimentar.md :: 2. Diluição dos produtos de limpeza'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A38L
+  modo: hibrido
+  posicao: 1
+  top5:
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-07-precos-e-promocoes.md :: 3. Divergência entre etiqueta e caixa'
+  - 'pop-07-precos-e-promocoes.md :: 5. Leve 3, Pague 2 e promoções por quantidade'
+- id: A38P
+  modo: hibrido
+  posicao: 2
+  top5:
+  - 'pop-02-validade-e-pereciveis.md :: 7. Cliente encontrou produto vencido na gôndola'
+  - 'pop-07-precos-e-promocoes.md :: 6. Preço de produto sem etiqueta'
+  - 'pop-03-troca-e-devolucao.md :: 5. Produto vencido vendido pela loja'
+  - 'pop-04-abertura-e-fechamento-de-caixa.md :: 2. Sangria'
+  - 'pop-02-validade-e-pereciveis.md :: 4. Retirada de vencidos'

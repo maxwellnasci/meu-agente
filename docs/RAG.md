@@ -3,12 +3,17 @@
 Status (25/11/2026): **ferramenta de limites concluída (Partes 1 a 3), e a v5 é o padrão do agente quando o
 rag está ligado.** O rag continua **desligado** por padrão e **sem deploy**.
 
-Em andamento (07/12/2026): **perguntas construídas**, pré-registro feito antes de existir qualquer pergunta; ver *Perguntas construídas — pré-registro* (no fim).
+Concluído (14/12/2026): **perguntas construídas**. Com 76 perguntas escritas por outro modelo, o recall@5 foi
+38/38 nas literais em todos os modos, mas nas paráfrases ficou em 13/38 (34,2%) no híbrido, abaixo do vetorial
+sozinho (19/38); pela regra do pré-registro, o 16/17 passa a ser descrito como otimista. Ver
+[Resultado da medição (14/12/2026)](#resultado-da-medição-14122026).
 
 As 5 etapas do caminho de uma pergunta dentro do agente, cada uma com o número que a mede:
 1. **Supervisor** (decide quem cuida da pergunta): 19/20 roteadas para o `rag` na Missão 8. A q18 foi pelo
    caminho geral.
 2. **Busca / rag** (acha os 5 trechos do manual): recall@5 de **16/17 (94%)**, no híbrido com contexto.
+   **Otimista:** nas perguntas construídas sem as palavras do manual, 13/38 (34,2%) no híbrido e 19/38 (50,0%)
+   no vetorial ([Resultado da medição (14/12/2026)](#resultado-da-medição-14122026)).
 3. **Ficha** (o modelo extrai contexto, categoria e valor; o código confere com travas e vetos): **93 e
    94/100** na Parte 2.2 (DeepSeek V3) e **95 e 95/100** na Parte 2.3 (`deepseek-flash`). A segurança, b–e,
    ficou zero.
@@ -65,6 +70,12 @@ de 6 POPs):
 mostra uma tendência medida com uma regra fixada antes de cada medição, não uma
 melhora estatisticamente sólida. Ela mede só a **busca**: a qualidade das
 respostas é avaliada na Missão 8.
+
+**O 16/17 (94%) é otimista** (regra do pré-registro das perguntas construídas):
+o gabarito foi escrito à mão pelo autor. Com 76 perguntas escritas por outro
+modelo a partir do trecho, o híbrido acertou 38/38 nas literais, mas 13/38
+(34,2%) nas que não usam as palavras do manual; o vetorial sozinho, 19/38
+(50,0%). Ver [Resultado da medição (14/12/2026)](#resultado-da-medição-14122026).
 
 ## Objetivo
 
@@ -4477,7 +4488,8 @@ decidido na Missão 6, e do reranking, Missão 7):
 - Ligar `ORCHESTRATOR_RAG_ENABLED` em algum ambiente real só depois de
   resolver o índice na imagem (item acima).
 - Ajustes candidatos, **um por vez e medindo de novo**: modelo de embedding
-  (o vetorial é o modo mais fraco, 13/17), peso extra para códigos exatos e
+  (o vetorial é o modo mais fraco, 13/17 (no gabarito antigo; nas perguntas construídas em paráfrase foi o
+  melhor modo, 19/38 contra 13/38 do híbrido — ver [Resultado da medição 14/12/2026](#resultado-da-medição-14122026))), peso extra para códigos exatos e
   q10, que falha em tudo. Stopwords e stemming já foram medidos (Missão 4). Cuidado: com 17 perguntas, ajustar até o número
   subir é sobreajuste ao gabarito.
 - Verificar o `sqlite_vec.load()` no Python 3.11 do CI (primeiro push).
@@ -4488,6 +4500,12 @@ decidido na Missão 6, e do reranking, Missão 7):
   conftest e portanto também fica bloqueado) e o
   `test_rag_engine.py::test_importar_o_rag_nao_carrega_fastembed` (um
   `python -c` que só importa o pacote, num cwd vazio, **sem** o bloqueio).
+
+**Pendência nova (14/12/2026), das perguntas construídas:**
+- **Busca em perguntas parafraseadas:** o 13/38 é o novo ponto de partida.
+  Qualquer melhoria precisa de um conjunto NOVO de perguntas construídas,
+  lacrado do mesmo jeito; as 38 atuais não podem ser usadas para ajustar a
+  busca. Ver [Resultado da medição (14/12/2026)](#resultado-da-medição-14122026).
 
 ## Processo
 
@@ -4599,3 +4617,42 @@ b66b3af1… (inalterados).
 - **Desvio de processo registrado:** no passo 4, o assistente de código rodou
   `git fetch --dry-run` (acesso à rede só do git, sem LLM, sem busca, sem dado
   do teste). Sem efeito sobre as perguntas ou o mapa.
+
+### Resultado da medição (14/12/2026)
+
+Rodado com `python -m orchestrator.rag.construidas --medir`, sem LLM, sem API e
+sem rede (processo num namespace de rede vazio, `unshare -rn`, com o modelo de
+embedding do cache local). Índice padrão da Missão 6 montado do zero a partir
+do corpus e de `fixtures/rag/contextos.json`: BM25 com stemming, contexto em
+ambos, `paraphrase-multilingual-MiniLM-L12-v2`, 46 chunks. Controles (não são
+critério): a `meta` é igual à do `data/rag_index.sqlite` da avaliação atual
+(inclusive o `contextos_sha256` 6abca59a…); as mesmas buscas numa cópia desse
+índice dão top 5 idênticos em 228/228 (pergunta, modo); e o híbrido no índice
+novo acerta 16/17 do gabarito antigo, o mesmo da Missão 6. 76 perguntas (0 descartes), 3 modos, k = 5. Acerto = a
+seção alvo do mapa (para o A12, também a `aceita_tambem`) entre os 5 primeiros.
+Resultado por pergunta: `orchestrator/fixtures/rag/construidas/resultado.yaml`.
+
+| recall@5 | L (literal) | P (paráfrase) |
+|---|---|---|
+| bm25 | 38/38 (100,0%) | 4/38 (10,5%) |
+| vetorial | 38/38 (100,0%) | 19/38 (50,0%) |
+| híbrido | 38/38 (100,0%) | 13/38 (34,2%) |
+
+- **H1** (o bm25 perde mais de L para P do que o vetorial): **SIM**. Queda do
+  bm25: 89,5 pontos (38/38 → 4/38). Queda do vetorial: 50,0 pontos (38/38 →
+  19/38).
+- **H2** (em P, o híbrido fica >= ao melhor dos dois sozinhos): **NÃO**. Híbrido
+  13/38 (34,2%); melhor sozinho: vetorial, 19/38 (50,0%).
+- **Regra com consequência:** o recall@5 do híbrido em P ficou **ABAIXO de 80%**
+  (34,2%). A consequência (README e RAG.md) ainda não foi aplicada.
+- **Determinismo:** a medição rodou 2 vezes, cada uma com um índice montado do
+  zero. Os top 5 saíram idênticos nas 228 combinações (pergunta, modo), e a `meta`
+  do índice também. O `--medir` foi executado mais uma vez (de novo 2 passadas,
+  cada uma com índice novo) e gravou o `resultado.yaml` byte a byte igual
+  (sha256 42e9a4ff…).
+- **Lacres** conferidos antes e depois: respostas b158e51b…, mapa 986b2c2d…,
+  pacote b66b3af1…, revisao.md af9cc8f0…, descartes.yaml 5df9e8a7…
+  (inalterados).
+
+Consequência aplicada (regra do pré-registro): README e RAG.md atualizados em
+14/12/2026.

@@ -616,6 +616,222 @@ def revisao(corpus: Path = DEFAULT_CORPUS, saida: Path = DEFAULT_SAIDA) -> tuple
     return resumo, []
 
 
+# ---------------------------------------------------------------------------
+# Passo 5: medicao (pre-registro, 07/12/2026) - busca local, sem LLM
+# ---------------------------------------------------------------------------
+
+RESULTADO = "resultado.yaml"
+K = 5
+MODOS_MEDIDOS = ("bm25", "vetorial", "hibrido")  # ordem do pre-registro
+FORA = "fora do top 5"
+LIMITE_REGRA = 0.80  # regra com consequencia: hibrido em P abaixo/acima de 80%
+DEFAULT_INDICE_REFERENCIA = ORCHESTRATOR_DIR / "data" / "rag_index.sqlite"
+DEFAULT_CONTEXTOS_RAG = ORCHESTRATOR_DIR / "fixtures" / "rag" / "contextos.json"
+DEFAULT_CACHE_EMB = ORCHESTRATOR_DIR / "data" / "fastembed_cache"
+
+_COMENTARIO_RESULTADO = """\
+# Resultado da medicao das perguntas construidas (passo 5) - GERADO por
+# `python -m orchestrator.rag.construidas --medir`; nao editar a mao.
+#
+# Indice padrao (Missao 6): BM25 com stemming + embedding local, contexto em
+# ambos, montado do zero a partir do corpus e de fixtures/rag/contextos.json.
+# Acerto = a secao alvo do mapa (ou a aceita_tambem) entre os 5 primeiros.
+# posicao = melhor posicao de uma secao aceita no top 5, ou "fora do top 5".
+# A medicao roda 2 vezes (2 indices montados do zero) e so grava se os top 5
+# de todas as (pergunta, modo) sairem identicos.
+
+"""
+
+
+def _k(chave: tuple[str, str]) -> str:
+    return f"{chave[0]} :: {chave[1]}"
+
+
+def perguntas_medidas(corpus: Path = DEFAULT_CORPUS, saida: Path = DEFAULT_SAIDA) -> tuple[list[dict], int, list[str]]:
+    """(perguntas, n_descartes, problemas). Cada pergunta: id (A01L), alvo
+    (A01), tipo (L/P), texto e aceitas (alvo + aceita_tambem do mapa). As
+    descartadas no descartes.yaml saem."""
+    problemas = conferir_lacres(saida) + conferir(corpus, saida)
+    if problemas:
+        return [], 0, problemas
+    mapa = yaml.safe_load((saida / MAPA).read_text(encoding="utf-8"))
+    ids = [a["id"] for a in mapa["alvos"]]
+    textos, problemas = validar_respostas((saida / RESPOSTAS).read_bytes(), ids)
+    descartes, prob_d = validar_descartes(saida / DESCARTES, {f"{i}{t}" for i in ids for t in "LP"})
+    if problemas or prob_d:
+        return [], 0, problemas + prob_d
+    fora = {d["id"] for d in descartes}
+    perguntas = []
+    for alvo in mapa["alvos"]:
+        aceitas = [(alvo["arquivo"], alvo["secao"])] + [(e["arquivo"], e["secao"]) for e in alvo.get("aceita_tambem", [])]
+        for tipo in "LP":
+            qid = f"{alvo['id']}{tipo}"
+            if qid not in fora:
+                perguntas.append({"id": qid, "alvo": alvo["id"], "tipo": tipo, "texto": textos[alvo["id"]][tipo],
+                                  "aceitas": aceitas})
+    return perguntas, len(fora), []
+
+
+def acerto(top: list[tuple[str, str]], aceitas: list[tuple[str, str]], k: int = K) -> tuple[int | None, tuple | None]:
+    """(melhor posicao 1..k de uma secao aceita, chave que acertou) ou (None, None)."""
+    for pos, chave in enumerate(top[:k], 1):
+        if chave in aceitas:
+            return pos, chave
+    return None, None
+
+
+def resumir(linhas: list[dict]) -> dict[str, dict[str, tuple[int, int]]]:
+    """{modo: {tipo: (acertos, total)}} a partir das linhas do resultado."""
+    out: dict[str, dict[str, list[int]]] = {}
+    for linha in linhas:
+        par = out.setdefault(linha["modo"], {}).setdefault(linha["id"][-1], [0, 0])
+        par[0] += linha["posicao"] != FORA
+        par[1] += 1
+    return {m: {t: tuple(v) for t, v in tipos.items()} for m, tipos in out.items()}
+
+
+def hipoteses(resumo: dict[str, dict[str, tuple[int, int]]]) -> dict:
+    """H1, H2 e a regra dos 80%, exatamente como no pre-registro (fracoes exatas)."""
+    from fractions import Fraction
+
+    r = {m: {t: Fraction(*resumo[m][t]) for t in "LP"} for m in MODOS_MEDIDOS}
+    queda_bm25, queda_vet = r["bm25"]["L"] - r["bm25"]["P"], r["vetorial"]["L"] - r["vetorial"]["P"]
+    melhor_p = max(r["bm25"]["P"], r["vetorial"]["P"])
+    return {
+        "H1": {"pergunta": "o bm25 perde mais de L para P do que o vetorial?",
+               "queda_bm25_pp": round(float(queda_bm25) * 100, 1), "queda_vetorial_pp": round(float(queda_vet) * 100, 1),
+               "resultado": "SIM" if queda_bm25 > queda_vet else "NAO"},
+        "H2": {"pergunta": "em P, o hibrido fica >= ao melhor dos dois modos sozinhos?",
+               "hibrido_P": _fmt(resumo["hibrido"]["P"]), "melhor_sozinho_P": round(float(melhor_p) * 100, 1),
+               "resultado": "SIM" if r["hibrido"]["P"] >= melhor_p else "NAO"},
+        "regra_80": {"hibrido_P_pct": round(float(r["hibrido"]["P"]) * 100, 1),
+                     "resultado": "ABAIXO de 80%" if r["hibrido"]["P"] < Fraction(LIMITE_REGRA).limit_denominator()
+                     else "ACIMA de 80%"},
+    }
+
+
+def _fmt(par: tuple[int, int]) -> str:
+    return f"{par[0]}/{par[1]} ({par[0] / par[1] * 100:.1f}%)".replace(".", ",")
+
+
+def _rodar_perguntas(conn, perguntas: list[dict], embedder, colecao: str = COLECAO
+                     ) -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """{(id, modo): chaves do top 5} com o search() do projeto."""
+    from orchestrator.rag.search import search
+
+    return {(p["id"], modo): [h.chave for h in search(conn, p["texto"], modo=modo, embedder=embedder, k=K,
+                                                      colecao=colecao)]
+            for modo in MODOS_MEDIDOS for p in perguntas}
+
+
+def _medir_uma_vez(perguntas: list[dict], corpus: Path, contextos_path: Path, cache_dir: Path,
+                   colecao: str = COLECAO) -> tuple[dict, dict[tuple[str, str], list[tuple[str, str]]], int]:
+    """Monta o indice padrao do zero num diretorio temporario e roda as
+    perguntas nos 3 modos. Devolve (meta do indice, {(id, modo): top 5},
+    acertos do hibrido no gabarito antigo - controle, nao criterio)."""
+    import tempfile
+
+    from orchestrator.rag.contextualize import carregar_contextos
+    from orchestrator.rag.embeddings import DEFAULT_MODEL, FastEmbedEmbedder
+    from orchestrator.rag.evaluate import DEFAULT_GABARITO, avaliar, carregar_perguntas
+    from orchestrator.rag.store import build_index, open_index, read_meta
+    from orchestrator.rag.text import DEFAULT_BM25
+
+    chunks = chunk_corpus(corpus, colecao)
+    contextos = carregar_contextos(contextos_path, corpus, colecao)
+    embedder = FastEmbedEmbedder(DEFAULT_MODEL, cache_dir=cache_dir)
+    with tempfile.TemporaryDirectory(prefix="rag-construidas-") as d:
+        db = Path(d) / "padrao.sqlite"
+        build_index(chunks, embedder, db, DEFAULT_BM25, contextos, "ambos")
+        conn = open_index(db)
+        try:
+            meta = read_meta(conn)
+            tops = _rodar_perguntas(conn, perguntas, embedder, colecao)
+            controle = avaliar(conn, carregar_perguntas(DEFAULT_GABARITO), embedder, k=K, colecao=colecao,
+                               modos=("hibrido",))
+        finally:
+            conn.close()
+    return meta, tops, sum(r.acertou for r in controle)
+
+
+
+def _comparar_com_referencia(perguntas: list[dict], referencia: Path, cache_dir: Path, meta: dict,
+                             tops: dict) -> dict | None:
+    """Controle (so no stdout, nao no resultado.yaml, porque data/ nao e
+    versionado): roda as mesmas buscas numa COPIA do indice de data/ e compara
+    meta e top 5 com o indice montado do zero. None se o arquivo nao existe."""
+    import shutil as _shutil
+    import tempfile
+
+    from orchestrator.rag.embeddings import DEFAULT_MODEL, FastEmbedEmbedder
+    from orchestrator.rag.store import open_index, read_meta
+
+    if not referencia.is_file():
+        return None
+    with tempfile.TemporaryDirectory(prefix="rag-construidas-ref-") as d:
+        copia = Path(d) / "referencia.sqlite"
+        _shutil.copyfile(referencia, copia)
+        conn = open_index(copia)
+        try:
+            meta_ref = read_meta(conn)
+            tops_ref = _rodar_perguntas(conn, perguntas, FastEmbedEmbedder(DEFAULT_MODEL, cache_dir=cache_dir))
+        finally:
+            conn.close()
+    difs = [f"{qid} {modo}: novo {[_k(c) for c in tops[(qid, modo)]]} != data/ {[_k(c) for c in tops_ref[(qid, modo)]]}"
+            for (qid, modo) in tops if tops[(qid, modo)] != tops_ref.get((qid, modo))]
+    return {"meta_igual": meta_ref == meta, "n": len(tops), "difs": difs}
+
+
+def medir(corpus: Path = DEFAULT_CORPUS, saida: Path = DEFAULT_SAIDA, *, contextos: Path = DEFAULT_CONTEXTOS_RAG,
+          cache_dir: Path = DEFAULT_CACHE_EMB, referencia: Path = DEFAULT_INDICE_REFERENCIA) -> tuple[dict, list[str]]:
+    """Roda a medicao 2 vezes, confere o determinismo e so entao grava
+    resultado.yaml. Devolve (relatorio, problemas); com problemas nada e gravado."""
+    perguntas, n_descartes, problemas = perguntas_medidas(corpus, saida)
+    if problemas:
+        return {}, problemas
+    meta1, tops1, controle1 = _medir_uma_vez(perguntas, corpus, contextos, cache_dir)
+    meta2, tops2, controle2 = _medir_uma_vez(perguntas, corpus, contextos, cache_dir)
+    difs = [f"{qid} {modo}: 1a {[_k(c) for c in tops1[(qid, modo)]]} != 2a {[_k(c) for c in tops2.get((qid, modo), [])]}"
+            for (qid, modo) in tops1 if tops1[(qid, modo)] != tops2.get((qid, modo))]
+    if meta1 != meta2:
+        difs.append(f"meta do indice difere entre as passadas: {meta1} != {meta2}")
+    if controle1 != controle2:
+        difs.append(f"controle do gabarito difere: {controle1} != {controle2}")
+    if difs:
+        return {}, ["NAO DETERMINISTICO - nada gravado:"] + difs
+
+    ref = _comparar_com_referencia(perguntas, referencia, cache_dir, meta1, tops1)
+    linhas = []
+    for modo in MODOS_MEDIDOS:
+        for p in perguntas:
+            top = tops1[(p["id"], modo)]
+            pos, chave = acerto(top, p["aceitas"])
+            linha = {"id": p["id"], "modo": modo, "posicao": pos if pos else FORA}
+            if chave is not None and chave != p["aceitas"][0]:
+                linha["acertou_por"] = f"aceita_tambem: {_k(chave)}"
+            linha["top5"] = [_k(c) for c in top]
+            linhas.append(linha)
+    resumo = resumir(linhas)
+    hip = hipoteses(resumo)
+    n = len(linhas) // len(MODOS_MEDIDOS)
+    doc = {
+        "indice": {**meta1, "k": K, "montado_de": "fixtures/rag/supermercado + fixtures/rag/contextos.json (do zero)"},
+        "lacres": {nome: sha for nome, sha in LACRES.items()},
+        "descartes": n_descartes,
+        "n_perguntas": {t: sum(1 for p in perguntas if p["tipo"] == t) for t in "LP"},
+        "determinismo": f"2 passadas, cada uma com indice montado do zero; top 5 identicos nas {n * len(MODOS_MEDIDOS)} "
+                        f"(pergunta, modo) e meta do indice identica",
+        "controle_gabarito_hibrido": f"{controle1}/17 (Missao 6: 16/17); controle, nao criterio",
+        "recall_at_5": {m: {t: _fmt(resumo[m][t]) for t in "LP"} for m in MODOS_MEDIDOS},
+        "hipoteses": hip,
+        "resultados": linhas,
+    }
+    texto = _COMENTARIO_RESULTADO + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000)
+    (saida / RESULTADO).write_bytes(texto.encode("utf-8"))
+    return {"resumo": resumo, "hipoteses": hip, "n": n, "descartes": n_descartes, "controle": controle1,
+            "referencia": ref}, []
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     modo = p.add_mutually_exclusive_group(required=True)
@@ -623,6 +839,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     modo.add_argument("--conferir", action="store_true", help="refaz os hashes a partir do manual; sai com 1 se divergir")
     modo.add_argument("--revisao", action="store_true",
                       help="passo 4: confere lacres, valida respostas, checagem de parafrase, grava revisao.md")
+    modo.add_argument("--medir", action="store_true",
+                      help="passo 5: recall@5 nos 3 modos x L/P, 2 passadas (determinismo), grava resultado.yaml")
     p.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     p.add_argument("--saida", type=Path, default=DEFAULT_SAIDA)
     return p.parse_args(argv)
@@ -633,6 +851,30 @@ def main(argv: list[str] | None = None) -> int:
     if args.gerar:
         sha_pacote, sha_mapa = gerar(args.corpus, args.saida)
         print(f"gerado em {args.saida}\n  {PACOTE}  {sha_pacote}\n  {MAPA}  {sha_mapa}")
+        return 0
+    if args.medir:
+        rel, problemas = medir(args.corpus, args.saida)
+        if problemas:
+            print(f"FALHOU: {len(problemas)} problema(s)", file=sys.stderr)
+            for linha in problemas:
+                print(f"  - {linha}", file=sys.stderr)
+            return 1
+        print(f"{rel['n']} perguntas ({rel['descartes']} descartes) x {len(MODOS_MEDIDOS)} modos, k={K}")
+        ref = rel["referencia"]
+        if ref is None:
+            print("controle data/rag_index.sqlite: arquivo ausente, nao comparado")
+        else:
+            print(f"controle data/rag_index.sqlite (copia): meta igual {ref['meta_igual']}; top 5 iguais em "
+                  f"{ref['n'] - len(ref['difs'])}/{ref['n']} (pergunta, modo)")
+            for dif in ref["difs"]:
+                print(f"  DIFERENTE: {dif}")
+        print(f"determinismo: 2 passadas identicas | controle gabarito hibrido: {rel['controle']}/17\n")
+        print("| modo | L | P |\n|---|---|---|")
+        for m in MODOS_MEDIDOS:
+            print(f"| {m} | {_fmt(rel['resumo'][m]['L'])} | {_fmt(rel['resumo'][m]['P'])} |")
+        print()
+        print(yaml.safe_dump(rel["hipoteses"], allow_unicode=True, sort_keys=False, width=1000))
+        print(f"gravado: {args.saida / RESULTADO}")
         return 0
     if args.revisao:
         resumo, problemas = revisao(args.corpus, args.saida)
